@@ -1,0 +1,34 @@
+# Reference Cargo.toml
+# Compare with your existing Cargo.toml and update metadata as needed
+
+[package]
+name = "pumping-station-hmi"
+version = "0.1.0"
+authors = ["George Haworth <your-email@example.com>"]
+edition = "2021"
+description = "Dual-pump pumping station HMI simulation demonstrating industrial control logic in Rust"
+repository = "https://github.com/ghaworth/pumping-station-hmi"
+license = "MIT"
+keywords = ["simulation", "scada", "control-systems", "embedded", "nannou"]
+categories = ["simulation", "visualization"]
+readme = "README.md"
+
+[dependencies]
+nannou = "0.19"  # Update to whatever version you're using
+
+# Optional: if you want to add these features later
+# [dev-dependencies]
+# csv = "1.3"  # For data logging
+# serde = { version = "1.0", features = ["derive"] }  # For config files
+# serde_json = "1.0"
+
+[profile.release]
+opt-level = 3
+lto = true  # Link-time optimisation for smaller binaries
+codegen-units = 1  # Better optimisation at cost of compile time
+strip = true  # Remove debug symbols from release builds
+
+# Notes:
+# - Update the email address in authors
+# - Check your nannou version with `cargo tree | grep nannou`
+# - The release profile settings are aggressive but appropriate for a simulation
